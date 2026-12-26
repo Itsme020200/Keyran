@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Amor de Mi Vida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        velvet: '#080207',
+                        burgundy: '#1d0516',
+                        crimson: '#8f0a5c',
+                        ruby: '#ff2e93',
+                        rosepetal: '#ff7ac6',
+                        champagne: '#ffd1ec',
+                        ivory: '#fff2fa'
+                    },
+                    fontFamily: {
+                        display: ['Space Mono', 'monospace'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background:
+                linear-gradient(to right, rgba(255, 46, 147, 0.14) 1px, transparent 1px),
+                radial-gradient(circle at 50% 18%, #340826 0%, #12020e 50%, #050104 100%);
+            background-size: 33.33% 100%, 100% 100%;
+            color: #fff2fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                repeating-linear-gradient(to bottom, rgba(255, 122, 198, 0.18) 0 10px, transparent 10px 22px),
+                linear-gradient(to bottom, rgba(255, 46, 147, 0.15) 1px, transparent 1px);
+            background-size: 1px 100%, 100% 50%;
+            background-position: 10% 0, 0 0;
+            opacity: 0.45;
+        }
+        .luxury-glass {
+            background: linear-gradient(145deg, rgba(29, 5, 22, 0.78), rgba(8, 2, 7, 0.92));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 122, 198, 0.45);
+            box-shadow: 0 0 28px rgba(255, 46, 147, 0.18), inset 0 0 18px rgba(255, 46, 147, 0.06);
+        }
+        .btn-couture {
+            background: linear-gradient(135deg, #ff2e93 0%, #8f0a5c 100%);
+            color: #fff2fa;
+            border: 1px solid rgba(255, 209, 236, 0.7);
+            box-shadow: 0 0 18px rgba(255, 46, 147, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-couture:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(255, 46, 147, 0.85);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff2e93 0%, #8f0a5c 100%);
+            color: #fff2fa;
+            border-color: rgba(255, 209, 236, 0.85);
+            box-shadow: 0 0 14px rgba(255, 46, 147, 0.5);
+        }
+        .paper-card {
+            background: linear-gradient(180deg, #1b0514 0%, #0d020a 100%);
+            color: #fff2fa;
+            border: 1px solid rgba(255, 122, 198, 0.55);
+            box-shadow: 0 0 38px rgba(255, 46, 147, 0.25);
+        }
+        #tab-carta .text-burgundy,
+        #tab-carta .text-burgundy\/95,
+        #open-when-grid .text-burgundy {
+            color: #fff2fa !important;
+        }
+        #tab-carta .text-crimson {
+            color: #ff7ac6 !important;
+        }
+        .font-script,
+        .font-display {
+            text-shadow: 0 0 12px rgba(255, 46, 147, 0.45);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spin {
+            animation: spin-slow 8s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+        .flip-card { perspective: 1000px; }
+        .flip-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body class="font-serif antialiased">
+    <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- PANTALLA 1: MEDALLÓN -->
+    <section id="screen-envelope" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        <span class="font-sans text-[11px] tracking-[0.35em] uppercase text-champagne/80 mb-3">Edición Especial</span>
+        <h1 class="font-script text-5xl sm:text-7xl text-ivory mb-2">Para el Amor de Mi Vida</h1>
+        <p class="font-serif italic text-xl sm:text-2xl text-rosepetal mb-8">Tengo un pequeño universo guardado solo para ti</p>
+
+        <button id="open-envelope-btn" class="group relative flex flex-col items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105 focus:outline-none">
+            <div class="relative w-64 h-80 sm:w-72 sm:h-[22rem] rounded-[50%] p-2 bg-gradient-to-b from-champagne/60 via-velvet to-champagne/40 shadow-[0_25px_65px_rgba(0,0,0,0.75)]">
+                <div class="w-full h-full rounded-[50%] overflow-hidden border-2 border-champagne/70 bg-velvet relative">
+                    <svg viewBox="0 0 260 320" class="w-full h-full" aria-label="Medallón de dos cuervos unidos por un hilo rojo y una llave">
+                        <defs>
+                            <radialGradient id="medallionSky" cx="50%" cy="42%" r="60%">
+                                <stop offset="0%" stop-color="#3c1b25" />
+                                <stop offset="55%" stop-color="#1e0b11" />
+                                <stop offset="100%" stop-color="#0d0306" />
+                            </radialGradient>
+                            <linearGradient id="whiteCrow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#faf5ef" />
+                                <stop offset="100%" stop-color="#d7c9bc" />
+                            </linearGradient>
+                            <linearGradient id="darkCrow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#262830" />
+                                <stop offset="100%" stop-color="#0b0b0e" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="260" height="320" fill="url(#medallionSky)" />
+                        <ellipse cx="130" cy="160" rx="118" ry="148" fill="none" stroke="#e5cfa8" stroke-width="2" stroke-dasharray="10 6" opacity="0.65" />
+                        <ellipse cx="130" cy="160" rx="110" ry="140" fill="none" stroke="#b81d3d" stroke-width="1" opacity="0.55" />
+                        <path d="M130 292 C126 245, 108 228, 40 202" fill="none" stroke="#5b2029" stroke-width="7" stroke-linecap="round" />
+                        <path d="M130 292 C134 245, 152 228, 220 202" fill="none" stroke="#5b2029" stroke-width="7" stroke-linecap="round" />
+                        <path d="M98 108 C80 100, 56 118, 52 152 C48 186, 70 218, 96 232 L78 266 L98 258 L114 234 C122 204, 120 156, 108 124 Z" fill="url(#darkCrow)" stroke="#08080a" stroke-width="1.5" />
+                        <path d="M62 110 C60 88, 82 78, 98 92 L118 98 L98 106 Z" fill="url(#darkCrow)" />
+                        <circle cx="84" cy="95" r="2.8" fill="#7dd3fc" />
+                        <path d="M162 108 C180 100, 204 118, 208 152 C212 186, 190 218, 164 232 L182 266 L162 258 L146 234 C138 204, 140 156, 152 124 Z" fill="url(#whiteCrow)" stroke="#b8a596" stroke-width="1.5" />
+                        <path d="M198 110 C200 88, 178 78, 162 92 L142 98 L162 106 Z" fill="url(#whiteCrow)" />
+                        <circle cx="176" cy="95" r="2.8" fill="#b81d3d" />
+                        <path d="M116 98 Q130 138 144 98" fill="none" stroke="#c81e3f" stroke-width="3" stroke-linecap="round" />
+                        <g transform="translate(130, 122)">
+                            <circle cx="0" cy="0" r="6" fill="none" stroke="#e5cfa8" stroke-width="2.2" />
+                            <line x1="0" y1="6" x2="0" y2="26" stroke="#e5cfa8" stroke-width="2.2" stroke-linecap="round" />
+                            <line x1="0" y1="20" x2="5" y2="20" stroke="#e5cfa8" stroke-width="2" />
+                            <line x1="0" y1="25" x2="4" y2="25" stroke="#e5cfa8" stroke-width="2" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <span class="font-display text-xs tracking-[0.28em] uppercase text-champagne mt-6 group-hover:text-rosepetal transition-colors">
+                Toca la llave para entrar
+            </span>
+        </button>
+    </section>
+
+    <!-- PANTALLA 2: LA PREGUNTA -->
+    <section id="screen-question" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        <div class="luxury-glass rounded-3xl p-8 sm:p-12 max-w-xl w-full relative overflow-hidden">
+            <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne/80">Pregunta Oficial</span>
+            <h2 class="font-display text-4xl sm:text-5xl text-ivory mt-2 mb-2">¿Me amas?</h2>
+            <p class="font-serif italic text-xl text-rosepetal mb-8">(no puedes decir que no, no lo lograrás)</p>
+            <p id="no-tease-msg" class="font-serif italic text-lg text-champagne min-h-[28px] mb-6"></p>
+            <div class="flex flex-wrap items-center justify-center gap-4 min-h-[90px] relative">
+                <button id="yes-btn" class="btn-couture px-8 py-3.5 rounded-full font-display text-sm tracking-widest uppercase cursor-pointer transition-transform duration-200 z-10">
+                    Sí, te amo ❤️
+                </button>
+                <button id="no-btn" class="px-7 py-3 rounded-full bg-velvet/90 border border-champagne/40 text-ivory font-display text-xs tracking-widest uppercase cursor-pointer transition-all duration-150">
+                    No
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA 3: SANTUARIO PRINCIPAL -->
+    <div id="screen-main" class="hidden relative z-10 min-h-screen pb-16">
+        <header class="sticky top-0 z-30 bg-velvet/85 backdrop-blur-md border-b border-champagne/20">
+            <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col items-center gap-3">
+                <div class="text-center">
+                    <h1 class="font-script text-3xl sm:text-4xl text-ivory">Nuestro Universo</h1>
+                    <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-champagne/80">Hecho con todo mi corazón</p>
+                </div>
+                <nav class="flex flex-wrap justify-center gap-2">
+                    <button class="tab-btn active px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="inicio">Inicio</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="carta">Carta</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="galeria">Galería</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="videos">Vídeos</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="historia">Historia</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="mensajes">Ábrelo cuando</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="sorpresas">Sorpresas</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="promesas">Promesas</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="capsula">Cápsula</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="juegos">Juegos</button>
+                    <button class="tab-btn px-4 py-1.5 rounded-full border border-champagne/30 font-sans text-[10px] tracking-widest uppercase text-ivory/90 cursor-pointer" data-tab="musica">Música</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="max-w-5xl mx-auto px-4 pt-8">
+            <!-- INICIO -->
+            <section id="tab-inicio" class="tab-panel animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-8 sm:p-12 text-center">
+                    <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Sabía que dirías que sí</span>
+                    <h2 class="font-display text-3xl sm:text-5xl text-ivory mt-2 mb-3">Bienvenid@ a Nuestro Lugar</h2>
+                    <p class="font-serif italic text-xl sm:text-2xl text-rosepetal max-w-2xl mx-auto">Cada rincón de esta página guarda un pedacito de todo lo que siento por ti.</p>
+                </div>
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-champagne">Nuestro Tiempo Juntos</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
+                        <div class="p-4 rounded-2xl bg-velvet/70 border border-champagne/25"><p id="cnt-days" class="font-display text-3xl sm:text-4xl text-champagne">0</p><p class="font-sans text-[10px] tracking-widest uppercase text-ivory/70 mt-1">Días</p></div>
+                        <div class="p-4 rounded-2xl bg-velvet/70 border border-champagne/25"><p id="cnt-hours" class="font-display text-3xl sm:text-4xl text-champagne">0</p><p class="font-sans text-[10px] tracking-widest uppercase text-ivory/70 mt-1">Horas</p></div>
+                        <div class="p-4 rounded-2xl bg-velvet/70 border border-champagne/25"><p id="cnt-mins" class="font-display text-3xl sm:text-4xl text-champagne">0</p><p class="font-sans text-[10px] tracking-widest uppercase text-ivory/70 mt-1">Minutos</p></div>
+                        <div class="p-4 rounded-2xl bg-velvet/70 border border-champagne/25"><p id="cnt-secs" class="font-display text-3xl sm:text-4xl text-rosepetal">0</p><p class="font-sans text-[10px] tracking-widest uppercase text-ivory/70 mt-1">Segundos</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARTA -->
+            <section id="tab-carta" class="tab-panel hidden animate-fade-up">
+                <div class="paper-card rounded-3xl p-8 sm:p-14 max-w-3xl mx-auto relative">
+                    <p class="font-sans text-[10px] tracking-[0.35em] uppercase text-crimson text-center mb-4">Carta para ti</p>
+                    <h2 class="font-script text-4xl sm:text-5xl text-burgundy mb-6">Mi amor,</h2>
+                    <div class="space-y-4 font-serif text-xl sm:text-2xl leading-relaxed text-burgundy/95">
+                        <p>La casa tenía el olor mineral de los invernaderos abandonados cuando nos conocimos , un rumor de agua estancada bajo el piso y esa luz gris que no pertenece ni al día ni a la noche. No hubo escena de presentación : solo una puerta que cedió con el peso de la niebla y tu silueta recortada contra el pasillo , con las mangas húmedas y los dedos manchados de una tinta que ya nadie recordaba cómo se llamaba. En el segundo en que nuestras miradas chocaron , sin el pudor de lo nuevo , más bien con la fatiga de quienes se reencuentran tras un entierro , supe que eras el indicado. No por un presagio amable , sino por la precisión cruel con la que encajabas en el hueco que yo llevaba años ocultando bajo la ropa.</p>
+                        <p>A partir de ahí , el tiempo dejó de avanzar en línea recta y empezó a girar en espiral sobre nuestras habitaciones. Hubo inviernos en los que el té se enfriaba antes de tocar los labios y veranos en los que el asfalto parecía supurar cera ; mesas donde nos dijimos cosas que no admitían retractación , platos que se quedaron a medio lavar , maletas hechas a las cuatro de la madrugada con el ruido de los trenes de fondo. Cada separación tenía la apariencia definitiva de una autopsia : cerrábamos la verja , nos repartíamos los silencios , jurábamos que el hilo se había podrido al fin.</p>
+                        <p>Pero la distancia nunca fue un vacío ; era apenas una cámara de conservación. En los meses en que fingíamos vivir en ciudades distintas , el cuerpo seguía obedeciendo a un mapa compartido. Me dolía el hombro izquierdo cuando tú apoyabas el codo en la barra de un bar lejano ; se me secaba la garganta a la misma hora en que tú encendías el último cigarro frente a una ventana sin cortinas. Volvíamos siempre por la misma grieta , como si el mundo entero fuera un decorado de cartón piedra y nosotros fuéramos los únicos dos actores que conocían el truco para atravesarlo.</p>
+                        <p>Esta noche , mientras el año viejo se deshace en la chimenea como un pergamino húmedo , el reloj de la sala no da campanadas : deja caer segundos de plomo sobre el mantel. No hemos puesto uvas en las copas , solo un vino espeso que huele a ciruela en salmuera y a papel de seda. Afuera estallan los cohetes y el cielo se abre en costuras de pólvora , iluminando por un instante el jardín donde los cisnes negros duermen con el cuello doblado bajo el ala.</p>
+                        <p>Me acerco hasta sentir el calor seco de tu respiración contra el cuello y apoyo la frente donde ya no hay diferencia entre tu piel y la mía. El año nuevo puede traer su escarcha , su inventario de ausencias y su promesas de ceniza ; da igual qué puerta cerremos mañana. Nuestra eternidad nunca estuvo en el calendario : estaba cosida por dentro , en ese nudo ciego donde nadie más puede entrar sin quedarse sin aire.</p>
+                    </div>
+                    <p class="font-script text-3xl sm:text-4xl text-crimson text-right mt-8">Siempre tuyo.</p>
+                    <div class="text-center mt-8">
+                        <button id="carta-confetti-btn" class="btn-couture px-7 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Lanzar pétalos de amor</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALERÍA -->
+            <section id="tab-galeria" class="tab-panel hidden animate-fade-up">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center mb-6">
+                    <h2 class="font-display text-3xl text-ivory">Galería de Recuerdos</h2>
+                    <p class="font-serif italic text-xl text-champagne/85 mt-1">Aquí iremos poniendo nuestras fotos favoritas</p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                        <label class="btn-couture px-6 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">
+                            Subir fotos desde el dispositivo
+                            <input id="gallery-file-input" type="file" accept="image/*" multiple class="hidden">
+                        </label>
+                    </div>
+                    <p id="gallery-status" class="font-serif italic text-lg text-rosepetal mt-3 min-h-[24px]"></p>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- VÍDEOS -->
+            <section id="tab-videos" class="tab-panel hidden animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Cinematografía</span>
+                    <h2 class="font-display text-3xl text-ivory mt-1">Nuestros Vídeos</h2>
+                    <p class="font-serif italic text-xl text-champagne/85 mt-1">Añade un enlace directo (.mp4) o un archivo local para revivir el momento</p>
+                </div>
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="video-title-input" type="text" placeholder="Título del vídeo (ej. Nuestro viaje)" class="px-4 py-2.5 rounded-xl bg-velvet/80 border border-champagne/30 text-ivory font-serif text-lg">
+                        <input id="video-url-input" type="url" placeholder="Enlace directo de vídeo (.mp4)" class="px-4 py-2.5 rounded-xl bg-velvet/80 border border-champagne/30 text-ivory font-serif text-lg">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="add-video-btn" class="btn-couture px-6 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Añadir vídeo</button>
+                        <label class="px-6 py-2.5 rounded-full border border-champagne/40 font-sans text-[10px] tracking-widest uppercase text-ivory hover:bg-crimson/40 cursor-pointer transition">
+                            Subir desde el dispositivo
+                            <input id="video-file-input" type="file" accept="video/*" class="hidden">
+                        </label>
+                    </div>
+                    <p id="video-status" class="font-serif italic text-center text-rosepetal min-h-[24px]"></p>
+                </div>
+                <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </section>
+
+            <!-- HISTORIA -->
+            <section id="tab-historia" class="tab-panel hidden animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Cronología</span>
+                    <h2 class="font-display text-3xl text-ivory mt-1">Nuestra Historia</h2>
+                    <p class="font-serif italic text-xl text-champagne/85 mt-1">Los capítulos que nos trajeron hasta aquí</p>
+                </div>
+                <div id="timeline-list" class="space-y-4 max-w-3xl mx-auto"></div>
+            </section>
+
+            <!-- ÁBRELO CUANDO -->
+            <section id="tab-mensajes" class="tab-panel hidden animate-fade-up">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center mb-6">
+                    <h2 class="font-display text-3xl text-ivory">Ábrelo Cuando...</h2>
+                    <p class="font-serif italic text-xl text-champagne/85 mt-1">Toca cualquier tarjeta para voltearla y leer tu mensaje</p>
+                </div>
+                <div id="open-when-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- SORPRESAS -->
+            <section id="tab-sorpresas" class="tab-panel hidden animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-champagne">Oráculo del Amor</span>
+                    <h2 class="font-display text-2xl sm:text-3xl text-ivory mt-1 mb-4">Una razón para amarte</h2>
+                    <p id="oracle-text" class="font-serif italic text-2xl text-rosepetal min-h-[40px] mb-5">Pulsa el botón para descubrir un mensaje</p>
+                    <button id="oracle-btn" class="btn-couture px-7 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Descubrir razón</button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="luxury-glass rounded-3xl p-6 sm:p-8">
+                        <h3 class="font-display text-2xl text-ivory mb-1">Vales de Amor</h3>
+                        <p class="font-serif italic text-champagne/85 mb-5">Toca cualquiera para canjearlo cuando quieras</p>
+                        <div id="coupons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div class="luxury-glass rounded-3xl p-6 sm:p-8">
+                        <h3 class="font-display text-2xl text-ivory mb-1">Nuestros Próximos Sueños</h3>
+                        <p class="font-serif italic text-champagne/85 mb-5">Marca los que ya hayamos cumplido juntos</p>
+                        <div id="bucket-list" class="space-y-3"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center flex flex-col justify-center">
+                        <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-champagne">Medidor Oficial</span>
+                        <h3 class="font-display text-2xl text-ivory mt-1 mb-2">Termómetro de Amor</h3>
+                        <p id="love-meter-value" class="font-script text-5xl text-rosepetal my-2">50%</p>
+                        <input id="love-meter-slider" type="range" min="0" max="100" value="50" class="w-full accent-ruby cursor-pointer my-3">
+                        <p id="love-meter-msg" class="font-serif italic text-xl text-ivory/90 min-h-[28px]">Desliza hasta el final si te atreves...</p>
+                    </div>
+                    <div class="luxury-glass rounded-3xl p-6 sm:p-8">
+                        <h3 class="font-display text-2xl text-ivory mb-1">Buzón de Deseos</h3>
+                        <p class="font-serif italic text-champagne/85 mb-4">Déjame escrito un deseo, un recuerdo o una cita</p>
+                        <div class="flex gap-2 mb-4">
+                            <input id="wish-input" type="text" placeholder="Escribe algo bonito..." class="flex-1 px-4 py-2.5 rounded-full bg-velvet/80 border border-champagne/30 text-ivory font-serif text-lg">
+                            <button id="add-wish-btn" class="btn-couture px-5 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Guardar</button>
+                        </div>
+                        <div id="wish-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROMESAS -->
+            <section id="tab-promesas" class="tab-panel hidden animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center max-w-3xl mx-auto">
+                    <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Votos de Amor</span>
+                    <h2 class="font-display text-3xl text-ivory mt-1">Nuestras Promesas</h2>
+                    <p class="font-serif italic text-xl text-champagne/85 mt-1">Toca cada promesa para sellarla con un corazón</p>
+                    <p id="promises-counter" class="font-sans text-xs tracking-widest uppercase text-rosepetal mt-4">0 / 4 selladas</p>
+                </div>
+                <div id="promises-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto"></div>
+            </section>
+
+            <!-- CÁPSULA -->
+            <section id="tab-capsula" class="tab-panel hidden animate-fade-up">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto space-y-6">
+                    <div class="text-center">
+                        <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Para el Futuro</span>
+                        <h2 class="font-display text-3xl text-ivory mt-1">Cápsula del Tiempo</h2>
+                        <p class="font-serif italic text-xl text-rosepetal mt-1">Escribe un mensaje para abrir en nuestro próximo aniversario</p>
+                    </div>
+                    <div class="space-y-3">
+                        <input id="capsule-date" type="text" placeholder="Fecha para abrir (ej. 25 de diciembre de 2027)" class="w-full px-4 py-2.5 rounded-xl bg-velvet/80 border border-champagne/30 text-ivory font-serif text-lg">
+                        <textarea id="capsule-text" rows="4" placeholder="Escribe aquí lo que quieres decirnos en el futuro..." class="w-full px-4 py-3 rounded-xl bg-velvet/80 border border-champagne/30 text-ivory font-serif text-lg"></textarea>
+                        <div class="text-center">
+                            <button id="save-capsule-btn" class="btn-couture px-7 py-2.5 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Sellar en la cápsula</button>
+                        </div>
+                    </div>
+                    <div id="capsule-list" class="space-y-3 pt-2"></div>
+                </div>
+            </section>
+
+            <!-- JUEGOS -->
+            <section id="tab-juegos" class="tab-panel hidden animate-fade-up space-y-6">
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <h3 class="font-display text-2xl text-ivory mb-1">Quiz de Nosotros</h3>
+                    <p id="quiz-question" class="font-serif italic text-2xl text-champagne mt-3 mb-5"></p>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto"></div>
+                    <p id="quiz-feedback" class="font-serif italic text-xl text-rosepetal mt-4 min-h-[28px]"></p>
+                </div>
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div class="text-left"><h3 class="font-display text-2xl text-ivory">Memoria del Corazón</h3><p class="font-serif italic text-champagne/85">Encuentra todas las parejas</p></div>
+                        <button id="reset-memory-btn" class="btn-couture px-5 py-2 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Reiniciar</button>
+                    </div>
+                    <div id="memory-grid" class="grid grid-cols-4 gap-3 max-w-sm mx-auto"></div>
+                </div>
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <h3 class="font-display text-2xl text-ivory mb-1">Rasca y Gana de Amor</h3>
+                    <p class="font-serif italic text-champagne/85 mb-5">Desliza el dedo o el ratón sobre el oro para revelar tu sorpresa</p>
+                    <div class="relative max-w-md mx-auto h-36 rounded-2xl overflow-hidden border border-champagne/50 shadow-xl bg-gradient-to-br from-crimson via-burgundy to-velvet flex items-center justify-center p-4">
+                        <div class="text-center select-none">
+                            <p class="font-display text-sm tracking-widest uppercase text-champagne">Pregunta secreta</p>
+                            <p class="font-script text-3xl sm:text-4xl text-ivory mt-1">¿Quieres ser mi novio?</p>
+                        </div>
+                        <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-pointer"></canvas>
+                    </div>
+                    <button id="reset-scratch-btn" class="mt-4 px-5 py-2 rounded-full border border-champagne/40 font-sans text-[10px] tracking-widest uppercase text-ivory hover:bg-crimson/50 transition cursor-pointer">Volver a cubrir</button>
+                </div>
+                <div class="luxury-glass rounded-3xl p-6 sm:p-8 text-center">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="text-left"><h3 class="font-display text-2xl text-ivory">Atrapa los Corazones</h3><p class="font-serif italic text-champagne/85">Pulsa todos los corazones que puedas en 15 segundos</p></div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-full bg-velvet/80 border border-champagne/30 font-sans text-xs text-ivory">Puntos: <strong id="catch-score" class="text-champagne">0</strong></span>
+                            <span class="px-3 py-1 rounded-full bg-velvet/80 border border-champagne/30 font-sans text-xs text-ivory">Tiempo: <strong id="catch-time" class="text-rosepetal">15</strong>s</span>
+                            <button id="start-catch-btn" class="btn-couture px-5 py-2 rounded-full font-sans text-[10px] tracking-widest uppercase cursor-pointer">Jugar</button>
+                        </div>
+                    </div>
+                    <div id="catch-arena" class="relative w-full h-56 rounded-2xl bg-velvet/70 border border-champagne/30 overflow-hidden select-none">
+                        <p id="catch-overlay" class="absolute inset-0 flex items-center justify-center font-serif italic text-xl text-champagne/80 px-4">Pulsa «Jugar» para empezar a atrapar corazones</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÚSICA -->
+            <section id="tab-musica" class="tab-panel hidden animate-fade-up">
+                <div class="luxury-glass rounded-3xl p-8 sm:p-10 max-w-2xl mx-auto text-center">
+                    <span class="font-sans text-[10px] tracking-[0.35em] uppercase text-champagne">Nuestra Playlist</span>
+                    <div class="flex justify-center my-6">
+                        <div id="vinyl-disc" class="vinyl-spin vinyl-paused w-40 h-40 rounded-full bg-gradient-to-br from-neutral-900 via-black to-neutral-800 border-4 border-champagne/40 shadow-2xl flex items-center justify-center relative">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-ruby to-crimson border-2 border-champagne flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-velvet"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 id="track-title" class="font-display text-2xl text-ivory">1. Mermaid Melody — Ending (Spanish)</h3>
+                    <p id="track-artist" class="font-serif italic text-lg text-rosepetal mb-5">Pichi Pichi Pitch</p>
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <button id="prev-track-btn" class="w-11 h-11 rounded-full border border-champagne/40 text-ivory hover:bg-crimson/40 cursor-pointer"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="play-pause-btn" class="btn-couture w-14 h-14 rounded-full flex items-center justify-center text-lg cursor-pointer"><i id="play-icon" class="fa-solid fa-play ml-0.5"></i></button>
+                        <button id="next-track-btn" class="w-11 h-11 rounded-full border border-champagne/40 text-ivory hover:bg-crimson/40 cursor-pointer"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+                    <div id="playlist-items" class="space-y-2 text-left"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const pCanvas = document.getElementById('petals-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        const petals = [];
+        function resizePetals() { pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizePetals);
+        resizePetals();
+        const petalColors = ['rgba(184, 29, 61, 0.5)', 'rgba(232, 162, 173, 0.45)', 'rgba(229, 207, 168, 0.35)', 'rgba(110, 13, 37, 0.55)'];
+        for (let i = 0; i < 28; i++) {
+            petals.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: Math.random() * 5 + 3, vy: Math.random() * 0.85 + 0.35, vx: (Math.random() - 0.5) * 0.5, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.02, color: petalColors[Math.floor(Math.random() * petalColors.length)] });
+        }
+        (function animatePetals() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            petals.forEach(p => {
+                p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.3; p.rot += p.vRot;
+                if (p.y > pCanvas.height + 20) { p.y = -15; p.x = Math.random() * pCanvas.width; }
+                pCtx.save(); pCtx.translate(p.x, p.y); pCtx.rotate(p.rot); pCtx.fillStyle = p.color;
+                pCtx.beginPath(); pCtx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2); pCtx.fill(); pCtx.restore();
+            });
+            requestAnimationFrame(animatePetals);
+        })();
+
+        const cCanvas = document.getElementById('confetti-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        let confetti = [];
+        function resizeConfetti() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+        function launchConfetti() {
+            const colors = ['#e5cfa8', '#e8a2ad', '#b81d3d', '#faf5ef'];
+            for (let i = 0; i < 65; i++) {
+                confetti.push({ x: cCanvas.width / 2, y: cCanvas.height / 2, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.7) * 14, size: Math.random() * 6 + 4, color: colors[Math.floor(Math.random() * colors.length)], life: 100 });
+            }
+        }
+        (function animateConfetti() {
+            cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+            confetti = confetti.filter(c => c.life > 0);
+            confetti.forEach(c => {
+                c.x += c.vx; c.y += c.vy; c.vy += 0.25; c.life -= 1.4;
+                cCtx.globalAlpha = Math.max(0, c.life / 100); cCtx.fillStyle = c.color; cCtx.fillRect(c.x, c.y, c.size, c.size);
+            });
+            cCtx.globalAlpha = 1;
+            requestAnimationFrame(animateConfetti);
+        })();
+
+        const screenEnvelope = document.getElementById('screen-envelope');
+        const screenQuestion = document.getElementById('screen-question');
+        const screenMain = document.getElementById('screen-main');
+        document.getElementById('open-envelope-btn').addEventListener('click', () => { screenEnvelope.classList.add('hidden'); screenQuestion.classList.remove('hidden'); });
+
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const noTeaseMsg = document.getElementById('no-tease-msg');
+        const noPhrases = ['¿Seguro? 😏', '¡Nop, por aquí no!', '¡Ni lo sueñes!', 'Error 404: No encontrado', '¿Te falló el dedo?', 'Casi… pero no 😂', 'Ríndete ya', '¡Imposible atraparme!', 'Último aviso…', '¡Adiós botón No!'];
+        let noCount = 0;
+        function dodgeNoButton() {
+            noCount++;
+            if (noCount >= 10) { noBtn.style.opacity = '0'; noBtn.style.pointerEvents = 'none'; noTeaseMsg.textContent = 'Bueno, ya no te queda opción ❤️'; yesBtn.style.transform = 'scale(1.25)'; return; }
+            noBtn.style.transform = `translate(${(Math.random() - 0.5) * 200}px, ${(Math.random() - 0.5) * 90}px) scale(${Math.max(0.45, 1 - noCount * 0.06)}) rotate(${(Math.random() - 0.5) * 28}deg)`;
+            noBtn.textContent = noPhrases[(noCount - 1) % noPhrases.length];
+            noTeaseMsg.textContent = noPhrases[(noCount - 1) % noPhrases.length];
+            yesBtn.style.transform = `scale(${1 + noCount * 0.05})`;
+        }
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('click', dodgeNoButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeNoButton(); });
+        yesBtn.addEventListener('click', () => { launchConfetti(); screenQuestion.classList.add('hidden'); screenMain.classList.remove('hidden'); });
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tabPanels.forEach(p => p.classList.add('hidden'));
+                document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+                if (btn.dataset.tab === 'juegos') initScratchCard();
+            });
+        });
+
+        const startDate = new Date('2025-02-26T00:00:00');
+        function updateCounter() {
+            const diff = Math.max(0, Date.now() - startDate.getTime());
+            document.getElementById('cnt-days').textContent = Math.floor(diff / 86400000);
+            document.getElementById('cnt-hours').textContent = Math.floor((diff / 3600000) % 24);
+            document.getElementById('cnt-mins').textContent = Math.floor((diff / 60000) % 60);
+            document.getElementById('cnt-secs').textContent = Math.floor((diff / 1000) % 60);
+        }
+        updateCounter();
+        setInterval(updateCounter, 1000);
+        document.getElementById('carta-confetti-btn').addEventListener('click', launchConfetti);
+
+        const openWhenData = [
+            { title: 'Cuando me extrañes', msg: 'Ve a la cocina y toma un terroncito de azúcar , besaré tu lengua desde la distancia !!' },
+            { title: 'Cuando tengas un mal día', msg: 'Cierra los ojos , respira profundamente y tararea una canción de cuna , si averiguo cual es , algún día te la cantaré ♡' },
+            { title: 'Cuando necesites reír', msg: 'Pídeme la foto que me tomaron en la que nadie diría que acababa de robarle una bolsa de caramelos a dos niños y bajarle los pantalones a una señora.' },
+            { title: 'Cuando no puedas dormir', msg: 've siempre a mi muro , comenzaré a llenarlo de poesía solo para ti.' },
+            { title: 'Cuando dudes de ti', msg: 'Miles de corazones son felices hoy gracias a ti. Plantas flores que a su vez hacen crecer un jardín inmenso.' },
+            { title: 'Solo porque sí', msg: 'Te amaré por toda la eternidad.' }
+        ];
+        const openWhenGrid = document.getElementById('open-when-grid');
+        openWhenData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'flip-card h-56 cursor-pointer';
+            card.innerHTML = `<div class="flip-inner relative w-full h-full"><div class="flip-front absolute inset-0 luxury-glass rounded-2xl p-6 flex flex-col items-center justify-center text-center"><i class="fa-solid fa-envelope text-champagne text-2xl mb-3"></i><p class="font-display text-lg text-ivory">${item.title}</p><span class="font-sans text-[9px] tracking-widest uppercase text-rosepetal mt-2">Toca para abrir</span></div><div class="flip-back absolute inset-0 paper-card rounded-2xl p-5 flex items-center justify-center text-center overflow-y-auto"><p class="font-serif italic text-lg sm:text-xl text-burgundy leading-snug">${item.msg}</p></div></div>`;
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            openWhenGrid.appendChild(card);
+        });
+
+        const timelineData = [
+            { date: 'Capítulo I', title: 'Cuando cruzamos miradas', desc: 'Un pequeño conejo perdido le sacó los dientes envueltos con hiedras venenosas al lobo más paciente. Lejos de ahuyentarlo , le fue quitando las mañas una a una , hasta que morder ya no dolía tanto. Le alentó a construir su pequeña nueva madriguera , insistiéndole que nadie iba a hacerle daño ahí.' },
+            { date: 'Capítulo II', title: 'Confianza', desc: 'El lobo le enseñó al conejo que no se podía arañar a los demás animales por acercarse. Guardó sus recuerdos en escarcha y el conejo comenzó a oler , oír , ver , sentir. El conejo , empezó a sentir felicidad al ayudar nuevamente al resto de animales. Era adictivo. No importaba cuantos fueran , no importaba quienes fueran. El conejo tuvo la oportunidad de cambiar el " hiciste lo que quisiste , con quién quisiste y como quisiste " a un " hiciste lo que pudiste , con quién pudiste y como pudiste ".' },
+            { date: 'Capítulo III', title: 'Confusión', desc: 'Los momentos felices y las compañías le llovían al conejo como zanahorias de azúcar cada día , había sido inducido a una nueva familia en la que podría aprender muchísimo , pero su instructor le puso una cadena pesada de nula autonomía y nunca le enseñó a pensar por si mismo , silenciando a los inspectores con calificaciones de diez y ascensos en primacía. El lobo , preso por unas emociones confusas , reclamó la mano del conejo y , el conejo , aceptó deseando experimentar lo que era querer de verdad por primera vez en su vida. El conejo fue feliz los primeros días , pero el lobo acabó amando al instructor , nunca a él , y el experimento había fallado , el resultado , el conejo nunca sería amado. El conejo presentó su renuncia al hogar al gran padre , el gran padre se la denegó , reiteradas veces , arrastraba al conejo hacia su instructor y lo dejaba a su merced. El conejo nunca aprendió del manual , el conejo no conoce el manual , se esmeró en aprender como actuar en cada caso específico , con cada animal en específico y sobre cada tema en específico. De memoria. Y cuando lo logró , pudo zafarse del instructor malo y alejarse del lobo que no le quiso.' },
+            { date: 'Capítulo IV', title: 'Saturación', desc: 'El conejo estaba cansado de reprimirse , el conejo fue conociendo las historias de cada animal. Encerrados , perseguidos , despechados , traicionados , acosados. Era injusto. Todo era injusto. Gran padre silenciaba los aullidos y lamentos , el lobo servía como amante enloquecido al instructor malvado , los hermanos siameses residían fuera del hogar. Pero el conejo tenía una voz muy fuerte. El conejo ya no tenía miedo. El conejo mordió una y otra vez al instructor malo , pero el lobo apartaba la vista a los arañazos y sangre en el pelaje del conejo para ir a atender los falsos llantos del instructor. El conejo quiso irse una y otra vez , pero los animales le miraban suplicantes , sollozaban porque se quedara y no les abandonara. Y el instructor se vio en guerra constante , el conejo sabía artes marciales y aprovechaba para atacarle cada vez que le hiciera daño a uno de sus animales. Incluso cuando el gran padre se fue sin haberle dado el hogar que le prometió al conejo , incluso cuando el lobo se convirtió en el gran padre , incluso cuando todos los animales seguían sangrando , al conejo no le faltó voz para exigir justicia.' },
+            { date: 'Capítulo V', title: 'Pérdida', desc: 'Cuando el rey malvado destruyó el hogar de los animalitos y los esparció por el mundo , el conejo se vio solo , náufrago en tierras desconocidas. Levantó la bandera y la plantó frente a los indígenas , suplicando que le ayudaran a encontrar a toda su familia. - Pero tu familia no quiere volver. . . - Dijo la zebra. Y el conejo vio que el gran lobo y el instructor malvado solo querían amarse sin saber nada de la familia. El conejo perdió los colores , pensando que había estado reconstruyendo un hogar que ya no era hogar. Le obligaron a elegir entre los que le hicieron sangrar y los que le tendieron la mano sin si quiera conocerlo. Y el conejo , ah necio conejo , le ardilla una efímera constante en aquel blanquecino pelaje , la de la eterna lealtad.' },
+            { date: 'Capítulo VI', title: 'Un hermano', desc: 'El conejo fue recibido con un castigo horrendo , cual niño pequeño. Quiso gritar nuevamente y romper todos los cristales pero un ajolote , el mismo que había estado rehuyendo desde el antiguo hogar , le dio un besito en la cabeza y le hizo que no con el índice. Ambos se miraron , se abrazaron , y entendieron que eran hermanos. El conejo se vio en constante discusión con el lobo , al conejo nada le parecía bien , ah , pero si lo mismo se lo decía el ajolote , el conejo parecía calmarse. El ajolote estaba siempre pendiente del conejo , más nunca le revelaba que era el lobo el que buscaba mil y una maneras de que el conejo se sintiera bien. El conejo decidió vacacionar en un refugio de animales llamado Nexus , en el cual fue amado e idolatrado desde el primer segundo por sus fundadores felinos , pero siempre debiéndo lealtad al padre lobo.' },
+            { date: 'Capítulo VII', title: 'Mi libro', desc: 'Se acercaba navidad y el conejo debía preparar un regalo. UN REGALO. El conejo comenzó a rascarse tanto el pelaje que casi queda calvo del estrés. No sabía qué regalar. No quería regalar. El conejo vivía con la convicción de que el padre lobo le detestaba , lo veía inferior , lo veía como un mísero ser sin importancia. Y eso hacia que el conejo erizara su pelaje , en modo defensa constante , bravo ante cualquier acercamiento. Pero . . . el conejo pensó - Me gusta viajar -. E ingenuamente , quiso llevarse al padre lobo de viaje. El conejo entregó su regalo , orgulloso , hasta que recibió el suyo. Un lunes de diciembre del 2025 , el conejo recibió su primer zanahoria libro. El conejo estaba rodeado de visitas , las serpientes de su mamá estaban en casa , y corrió a esconderse en el baño de la madriguera. Se vio con las mejillas hinchadas , rosadas , abrazando su móvil con funda de zanahoria. Era su primer zanahoria libro. Pero , vivía con la firme convicción de que no sentía nada por el padre lobo malo , porque entonces. . . NO.' },
+            { date: 'Capítulo VIII', title: 'Peligro', desc: 'Al conejo le gustaba ese lugar , no se sentía mal. Todos le querían ahí , y el padre zorro de la casa le guiaba y protegía muy bien. Pero el padre zorro se molestaba si el conejo gritaba contra la casa cuando alguien rozaba al ajolote. También se molestaba cuando el conejo , inconscientemente , hablaba feliz del ajolote o del padre lobo. Pero el conejo no le temía nada , no el importaba que pudieran quitarle sus zanahorieuros , gritaba mordía , perseguía a todos los que se atrevieran a mencionar cosas feas de su verdadero hogar. El conejo se repetía una y otra vez que no quería saber nada del padre lobo , pero joder como se le ponía el pelaje cuando las ratas comenzaban a mofarse de él. El conejo cazó a todas las ratas una por una y las vendió al productor de ratatouille , acabando con el odio que le tenían al padre lobo. Pero un día , estando con el pelícando Amore , el conejo vio unos animales horrendos , con el mismo olor del instructor , y venían con armas humanas. Armas que querían atrapar al padre lobo y a toda su familia , pero el conejo NO iba a permitirlo sin gritar , les rompería los tímpanos si hiciera falta. Temblando de miedo , habló con los humanos , lo intentó , se comunicó en tres idiomas distintos , y dichos humanos , que no eran malos , que solo querían limpiar el nombre de su difunto hermano , purgó a los animales asquerosos y se alejó del padre lobo y su familia.' },
+            { date: 'Capítulo IX', title: 'Cadenas', desc: 'El conejo , cada vez fue cayendo más en la labia del padre lobo. - Se siente cálido como me cuida - , decía el conejo. - Me gusta como piensa . . .- , decía el conejo. NO. No. . . pero , ¿ y si sí ?\n\nY el conejo no pudo evitar comenzar a mirar al padre lobo con cierta necesidad , la de un montañero buscando siempre la estrella polar. Y el conejo es taaaaaan caótico. Taaaaan caprichoso. Que siempre lograba un conflicto para huir y aislarse en una madriguera a medio hacer. Pero el lobo , horas , días , meses , seguía abrazándolo de la misma manera. Nunca fuerte , nunca suave. Y el conejo no pudo entender cuándo fue que pasaron tres carnavales , tres veranos y , pronto , tres años nuevos. El conejo nunca aprendió qué ocurre en su pequeña mente para poder llegar a querer una y otra vez a la misma persona. El conejo , en su ignorancia ( y ceguera de tres y medio de miopía ) , nunca entendió que había deseado una eternidad que vino para atraparlo en un eclipse eterno. El conejo , nunca entendió que se había enamorado de verdad. Y lo pensaba , divagaba , mientras el lobo admiraba su mirada perdida , tendido a su lado.' }
+        ];
+        const timelineList = document.getElementById('timeline-list');
+        timelineData.forEach(entry => {
+            const card = document.createElement('div');
+            card.className = 'luxury-glass rounded-2xl p-6 sm:p-8 border-l-4 border-ruby/80';
+            card.innerHTML = `<span class="font-sans text-[10px] tracking-[0.3em] uppercase text-rosepetal">${entry.date}</span><h3 class="font-display text-xl sm:text-2xl text-ivory mt-1 mb-3">${entry.title}</h3><p class="font-serif text-lg sm:text-xl leading-relaxed text-champagne/95 whitespace-pre-line">${entry.desc}</p>`;
+            timelineList.appendChild(card);
+        });
+
+        const capsuleDateInput = document.getElementById('capsule-date');
+        const capsuleTextInput = document.getElementById('capsule-text');
+        const capsuleList = document.getElementById('capsule-list');
+        function addCapsuleNote(dateStr, msgStr) {
+            if (!msgStr || !msgStr.trim()) return;
+            const card = document.createElement('div');
+            card.className = 'p-5 rounded-2xl bg-velvet/75 border border-champagne/30 space-y-1';
+            card.innerHTML = `<p class="font-sans text-[10px] tracking-[0.25em] uppercase text-champagne">Abrir el: ${(dateStr || '').trim() || 'Próximo aniversario'}</p><p class="font-serif italic text-xl text-ivory/95">${msgStr.trim()}</p>`;
+            capsuleList.prepend(card);
+        }
+        addCapsuleNote('25 de diciembre de 2027', 'Espero que estemos riéndonos de lo mismo y soñando todavía más lejos.');
+        document.getElementById('save-capsule-btn').addEventListener('click', () => {
+            addCapsuleNote(capsuleDateInput.value, capsuleTextInput.value);
+            capsuleDateInput.value = ''; capsuleTextInput.value = ''; launchConfetti();
+        });
+
+        const videosGrid = document.getElementById('videos-grid');
+        const videoStatus = document.getElementById('video-status');
+
+        function openMediaDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) { reject(new Error('IndexedDB no disponible')); return; }
+                const req = indexedDB.open('NuestroUniversoMediaDB', 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+                    if (!db.objectStoreNames.contains('videos')) db.createObjectStore('videos', { keyPath: 'id' });
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function getAllFromStore(storeName) {
+            try {
+                const db = await openMediaDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, 'readonly');
+                    const req = tx.objectStore(storeName).getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (_) { return []; }
+        }
+        async function putInStore(storeName, record) {
+            const db = await openMediaDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const req = tx.objectStore(storeName).put(record);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function deleteFromStore(storeName, id) {
+            const db = await openMediaDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const req = tx.objectStore(storeName).delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const galleryStatus = document.getElementById('gallery-status');
+        const galleryFileInput = document.getElementById('gallery-file-input');
+        const defaultGallerySlots = [
+            { id: 'foto-1', caption: 'Mate & Candy — nuestro hilo en el mapa', placeholder: 'https://placehold.co/600x450/3b0918/e5cfa8?text=Mate+%26+Candy' },
+            { id: 'foto-2', caption: '16:57 · 2 de diciembre', placeholder: 'https://placehold.co/600x450/1d0516/ff7ac6?text=2+de+Diciembre' },
+            { id: 'foto-3', caption: 'White Rose — Nosferatu', placeholder: 'https://placehold.co/600x450/140509/e8a2ad?text=White+Rose' },
+            { id: 'foto-4', caption: 'Atardecer rosa y neón', placeholder: 'https://placehold.co/600x450/340826/fff2fa?text=Atardecer+Rosa' },
+            { id: 'foto-5', caption: 'Soy Marte. Me gusta.', placeholder: 'https://placehold.co/600x450/1b0514/ff7ac6?text=Soy+Marte' },
+            { id: 'foto-6', caption: 'Estudio anatómico — Rosas negras', placeholder: 'https://placehold.co/600x450/0d020a/ffd1ec?text=Rosas+Negras' },
+            { id: 'foto-7', caption: 'Promesas que no se rompen', placeholder: 'https://placehold.co/600x450/24061b/fff2fa?text=Promesas' },
+            { id: 'foto-8', caption: 'Horizonte azul y oro', placeholder: 'https://placehold.co/600x450/12020e/ffd1ec?text=Horizonte' },
+            { id: 'foto-9', caption: 'Fawkes · Felicidad 100%', placeholder: 'https://placehold.co/600x450/1d0516/ff7ac6?text=Fawkes' },
+            { id: 'foto-10', caption: 'Keyran · Nuestra partida', placeholder: 'https://placehold.co/600x450/080207/ffd1ec?text=Keyran' }
+        ];
+        const extraPhotoTitles = [
+            'Reflejo de terciopelo',
+            'Promesa entre sombras',
+            'La llave de tu nombre',
+            'Noche de cisnes negros',
+            'Un suspiro guardado',
+            'Nuestro eclipse favorito'
+        ];
+
+        function createGalleryCard({ id, caption, src, isSaved }) {
+            const card = document.createElement('div');
+            card.className = 'luxury-glass rounded-2xl p-4 text-center flex flex-col justify-between gap-3';
+            const img = document.createElement('img');
+            img.src = src; img.alt = caption;
+            img.className = 'w-full h-56 object-cover rounded-xl border border-champagne/20';
+            const p = document.createElement('p');
+            p.className = 'font-serif italic text-lg text-ivory';
+            p.textContent = caption;
+            const actions = document.createElement('div');
+            actions.className = 'flex flex-wrap items-center justify-center gap-2';
+            const changeLabel = document.createElement('label');
+            changeLabel.className = 'px-4 py-1.5 rounded-full border border-champagne/40 font-sans text-[10px] tracking-widest uppercase text-champagne hover:bg-crimson/40 cursor-pointer transition';
+            changeLabel.textContent = isSaved ? 'Cambiar foto' : 'Añadir foto';
+            const input = document.createElement('input');
+            input.type = 'file'; input.accept = 'image/*'; input.className = 'hidden';
+            input.addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    await putInStore('photos', { id, caption, blob: file, createdAt: Date.now() });
+                    await renderGallery();
+                    galleryStatus.textContent = `Guardada: ${caption} ❤️`;
+                    launchConfetti();
+                } catch (err) { console.error(err); galleryStatus.textContent = 'No se pudo guardar la foto.'; }
+            });
+            changeLabel.appendChild(input);
+            actions.appendChild(changeLabel);
+            if (isSaved && !defaultGallerySlots.some(s => s.id === id)) {
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'px-3 py-1.5 rounded-full border border-rosepetal/40 font-sans text-[10px] tracking-widest uppercase text-rosepetal hover:bg-crimson/40 cursor-pointer transition';
+                delBtn.textContent = 'Eliminar';
+                delBtn.addEventListener('click', async () => { await deleteFromStore('photos', id); await renderGallery(); galleryStatus.textContent = 'Foto eliminada.'; });
+                actions.appendChild(delBtn);
+            }
+            card.append(img, p, actions);
+            return card;
+        }
+
+        const activePhotoUrls = [];
+        async function renderGallery() {
+            while (activePhotoUrls.length) URL.revokeObjectURL(activePhotoUrls.pop());
+            const saved = await getAllFromStore('photos');
+            const savedMap = new Map(saved.map(item => [item.id, item]));
+            galleryGrid.innerHTML = '';
+            defaultGallerySlots.forEach(slot => {
+                const rec = savedMap.get(slot.id);
+                let src = slot.placeholder, isSaved = false;
+                if (rec && rec.blob) { src = URL.createObjectURL(rec.blob); activePhotoUrls.push(src); isSaved = true; }
+                galleryGrid.appendChild(createGalleryCard({ id: slot.id, caption: slot.caption, src, isSaved }));
+            });
+            saved.filter(item => !defaultGallerySlots.some(s => s.id === item.id))
+                .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+                .forEach((rec, idx) => {
+                    if (!rec.blob) return;
+                    const src = URL.createObjectURL(rec.blob);
+                    activePhotoUrls.push(src);
+                    galleryGrid.appendChild(createGalleryCard({ id: rec.id, caption: rec.caption || extraPhotoTitles[idx % extraPhotoTitles.length], src, isSaved: true }));
+                });
+        }
+
+        galleryFileInput.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const saved = await getAllFromStore('photos');
+            const used = new Set(saved.map(s => s.id));
+            const extraCount = saved.filter(s => !defaultGallerySlots.some(d => d.id === s.id)).length;
+            let count = 0;
+            for (const file of files) {
+                const freeSlot = defaultGallerySlots.find(s => !used.has(s.id));
+                const id = freeSlot ? freeSlot.id : `foto-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+                const caption = freeSlot ? freeSlot.caption : extraPhotoTitles[(extraCount + count) % extraPhotoTitles.length];
+                used.add(id);
+                try { await putInStore('photos', { id, caption, blob: file, createdAt: Date.now() + count }); count++; } catch (err) { console.error(err); }
+            }
+            galleryFileInput.value = '';
+            await renderGallery();
+            galleryStatus.textContent = count ? `Se guardaron ${count} foto(s) en el navegador ❤️` : 'No se pudieron guardar las fotos.';
+            if (count) launchConfetti();
+        });
+        renderGallery();
+
+        const activeVideoUrls = [];
+        function buildVideoCard({ id, title, url, caption, isSaved }) {
+            const card = document.createElement('div');
+            card.className = 'luxury-glass rounded-2xl p-4 space-y-3';
+            const heading = document.createElement('h3');
+            heading.className = 'font-display text-xl text-ivory text-center';
+            heading.textContent = title || 'Recuerdo en vídeo';
+            const video = document.createElement('video');
+            video.src = url; video.controls = true; video.preload = 'metadata';
+            video.className = 'w-full h-56 object-cover rounded-xl bg-velvet border border-champagne/20';
+            const note = document.createElement('p');
+            note.className = 'font-serif italic text-lg text-rosepetal text-center';
+            note.textContent = caption || 'Guardado para volver a verlo juntos';
+            card.append(heading, video, note);
+            if (isSaved && id) {
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'block mx-auto px-4 py-1.5 rounded-full border border-rosepetal/40 font-sans text-[10px] tracking-widest uppercase text-rosepetal hover:bg-crimson/40 cursor-pointer transition';
+                delBtn.textContent = 'Eliminar vídeo';
+                delBtn.addEventListener('click', async () => { await deleteFromStore('videos', id); await renderVideos(); videoStatus.textContent = 'Vídeo eliminado.'; });
+                card.appendChild(delBtn);
+            }
+            return card;
+        }
+        async function renderVideos() {
+            while (activeVideoUrls.length) URL.revokeObjectURL(activeVideoUrls.pop());
+            const saved = await getAllFromStore('videos');
+            videosGrid.innerHTML = '';
+            saved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(rec => {
+                const src = rec.blob ? (() => { const u = URL.createObjectURL(rec.blob); activeVideoUrls.push(u); return u; })() : rec.url;
+                if (!src) return;
+                videosGrid.appendChild(buildVideoCard({ id: rec.id, title: rec.title, url: src, caption: rec.caption, isSaved: true }));
+            });
+            videosGrid.appendChild(buildVideoCard({ id: null, title: 'Ejemplo: Nuestro clip especial', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', caption: 'Reemplázalo por vuestro propio vídeo o sube uno desde tu móvil', isSaved: false }));
+        }
+        document.getElementById('add-video-btn').addEventListener('click', async () => {
+            const title = document.getElementById('video-title-input').value.trim();
+            const url = document.getElementById('video-url-input').value.trim();
+            if (!url) { videoStatus.textContent = 'Pega un enlace directo de vídeo o sube un archivo.'; return; }
+            try {
+                await putInStore('videos', { id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: title || 'Recuerdo en vídeo', url, caption: 'Añadido desde enlace (guardado)', createdAt: Date.now() });
+                document.getElementById('video-title-input').value = ''; document.getElementById('video-url-input').value = '';
+                await renderVideos(); videoStatus.textContent = 'Vídeo guardado en la colección ❤️'; launchConfetti();
+            } catch (err) { console.error(err); videoStatus.textContent = 'No se pudo guardar el vídeo.'; }
+        });
+        document.getElementById('video-file-input').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const title = document.getElementById('video-title-input').value.trim() || file.name;
+            try {
+                await putInStore('videos', { id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, blob: file, caption: 'Guardado en tu dispositivo (IndexedDB)', createdAt: Date.now() });
+                document.getElementById('video-title-input').value = ''; e.target.value = '';
+                await renderVideos(); videoStatus.textContent = 'Vídeo guardado y listo para reproducir ❤️'; launchConfetti();
+            } catch (err) { console.error(err); videoStatus.textContent = 'No se pudo guardar el vídeo (puede ser demasiado pesado para el navegador).'; }
+        });
+        renderVideos();
+
+        const promisesData = ['Escucharte siempre sin prisas y acompañarte en cada decisión.', 'Hacerte reír incluso en los días en que no tengas ganas.', 'Cuidar nuestros detalles pequeños como el primer día.', 'Seguir eligiendo este equipo en cada etapa que venga.'];
+        const promisesGrid = document.getElementById('promises-grid');
+        const promisesCounter = document.getElementById('promises-counter');
+        let sealedCount = 0;
+        promisesData.forEach((text, i) => {
+            const card = document.createElement('button');
+            card.className = 'luxury-glass rounded-2xl p-6 text-left border border-champagne/25 hover:border-champagne transition cursor-pointer flex flex-col justify-between gap-4';
+            card.innerHTML = `<div><span class="font-sans text-[10px] tracking-[0.3em] uppercase text-champagne">Promesa ${i + 1}</span><p class="font-serif italic text-xl text-ivory mt-2">${text}</p></div><span class="font-sans text-[10px] tracking-widest uppercase text-rosepetal self-end">Tocar para sellar</span>`;
+            card.addEventListener('click', () => {
+                if (card.dataset.sealed) return;
+                card.dataset.sealed = 'true'; sealedCount++;
+                card.classList.add('border-champagne', 'bg-crimson/30');
+                card.querySelector('span:last-child').textContent = 'Sellada ❤️';
+                promisesCounter.textContent = `${sealedCount} / ${promisesData.length} selladas`; launchConfetti();
+            });
+            promisesGrid.appendChild(card);
+        });
+
+        const reasons = ['Por cómo me haces sentir en casa con solo un abrazo.', 'Por tu sonrisa, que sigue siendo mi cosa favorita del mundo.', 'Por apoyarme siempre incluso en mis días más raros.', 'Porque contigo hasta hacer nada es el mejor plan.'];
+        document.getElementById('oracle-btn').addEventListener('click', () => { document.getElementById('oracle-text').textContent = reasons[Math.floor(Math.random() * reasons.length)]; });
+
+        const coupons = ['Noche de Pelis', 'Cena Romántica', 'Masaje Relajante', 'Día Libre a Tu Gusto'];
+        const couponsList = document.getElementById('coupons-list');
+        coupons.forEach(title => {
+            const btn = document.createElement('button');
+            btn.className = 'p-4 rounded-xl bg-velvet/70 border border-champagne/30 text-ivory hover:border-champagne transition cursor-pointer text-center';
+            btn.innerHTML = `<p class="font-display text-sm">${title}</p><span class="text-[10px] font-sans uppercase tracking-widest text-rosepetal">Disponible</span>`;
+            btn.addEventListener('click', () => { if (!btn.dataset.used) { btn.dataset.used = 'true'; btn.classList.add('opacity-70'); btn.querySelector('span').textContent = '¡Canjeado! ❤️'; launchConfetti(); } });
+            couponsList.appendChild(btn);
+        });
+
+        const bucketList = document.getElementById('bucket-list');
+        ['Hacer un viaje sorpresa juntos', 'Ver el atardecer desde un sitio especial', 'Cocinar nuestra cena favorita con música', 'Tener una noche de pelis y manta sin reloj'].forEach(item => {
+            const label = document.createElement('label');
+            label.className = 'flex items-center gap-3 p-3 rounded-xl bg-velvet/60 border border-champagne/20 cursor-pointer hover:border-champagne/50 transition';
+            label.innerHTML = `<input type="checkbox" class="accent-ruby w-4 h-4 cursor-pointer"><span class="font-serif text-lg text-ivory/95">${item}</span>`;
+            bucketList.appendChild(label);
+        });
+
+        const loveSlider = document.getElementById('love-meter-slider');
+        const loveValue = document.getElementById('love-meter-value');
+        const loveMsg = document.getElementById('love-meter-msg');
+        let loveCelebrated = false;
+        loveSlider.addEventListener('input', () => {
+            const v = Number(loveSlider.value);
+            loveValue.textContent = `${v}%`;
+            if (v < 25) loveMsg.textContent = '¿Tan poquito? ¡Sube eso ya!';
+            else if (v < 60) loveMsg.textContent = 'Vamos bien… pero sabes que es muchísimo más.';
+            else if (v < 100) loveMsg.textContent = '¡Casi llegas al infinito!';
+            else { loveValue.textContent = '∞%'; loveMsg.textContent = '¡Lo sabía! Mi amor por ti no cabe en números ❤️'; if (!loveCelebrated) { loveCelebrated = true; launchConfetti(); } }
+        });
+
+        const wishInput = document.getElementById('wish-input');
+        const wishList = document.getElementById('wish-list');
+        function addWish(text) {
+            if (!text.trim()) return;
+            const note = document.createElement('div');
+            note.className = 'px-4 py-2.5 rounded-xl bg-velvet/70 border border-champagne/25 font-serif italic text-lg text-ivory/95 flex items-center gap-2';
+            note.innerHTML = `<i class="fa-solid fa-heart text-rosepetal text-xs"></i><span>${text.trim()}</span>`;
+            wishList.prepend(note);
+        }
+        addWish('Promesa: seguir eligiéndonos cada día.');
+        document.getElementById('add-wish-btn').addEventListener('click', () => { addWish(wishInput.value); wishInput.value = ''; });
+
+        const quizData = [
+            { q: '¿Qué es lo que más me gusta de ti?', opts: ['Tu sonrisa', 'Tu forma de amar', 'Cómo me haces reír', '¡Todo de ti!'], ok: 3 },
+            { q: '¿Cuál es nuestro mejor plan?', opts: ['Viajar juntos', 'Peli y manta', 'Cualquier plan contigo', 'Cenar algo rico'], ok: 2 }
+        ];
+        let quizIdx = 0;
+        function renderQuiz() {
+            const item = quizData[quizIdx];
+            document.getElementById('quiz-question').textContent = item.q;
+            const box = document.getElementById('quiz-options');
+            box.innerHTML = '';
+            item.opts.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = 'px-4 py-3 rounded-xl bg-velvet/70 border border-champagne/30 text-ivory font-serif text-lg hover:bg-crimson/40 cursor-pointer';
+                b.textContent = opt;
+                b.onclick = () => {
+                    if (i === item.ok) { document.getElementById('quiz-feedback').textContent = '¡Correcto! ❤️'; launchConfetti(); quizIdx = (quizIdx + 1) % quizData.length; setTimeout(renderQuiz, 1200); }
+                    else { document.getElementById('quiz-feedback').textContent = 'Casi… ¡pista: es la más romántica!'; }
+                };
+                box.appendChild(b);
+            });
+        }
+        renderQuiz();
+
+        const memIcons = ['❤️', '🌹', '✨', '💍', '🌙', '🎵'];
+        let memFirst = null, memLock = false;
+        function buildMemory() {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = ''; memFirst = null; memLock = false;
+            [...memIcons, ...memIcons].sort(() => Math.random() - 0.5).forEach(sym => {
+                const btn = document.createElement('button');
+                btn.className = 'h-16 rounded-xl bg-velvet/80 border border-champagne/35 text-2xl cursor-pointer transition';
+                btn.dataset.sym = sym; btn.textContent = '❔';
+                btn.onclick = () => {
+                    if (memLock || btn.dataset.matched || btn === memFirst) return;
+                    btn.textContent = sym;
+                    if (!memFirst) { memFirst = btn; return; }
+                    if (memFirst.dataset.sym === sym) { btn.dataset.matched = '1'; memFirst.dataset.matched = '1'; memFirst = null; }
+                    else { memLock = true; const prev = memFirst; setTimeout(() => { btn.textContent = '❔'; prev.textContent = '❔'; memFirst = null; memLock = false; }, 650); }
+                };
+                grid.appendChild(btn);
+            });
+        }
+        buildMemory();
+        document.getElementById('reset-memory-btn').addEventListener('click', buildMemory);
+
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const sCtx = scratchCanvas.getContext('2d');
+        let scratching = false;
+        function initScratchCard() {
+            const rect = scratchCanvas.parentElement.getBoundingClientRect();
+            scratchCanvas.width = rect.width || 360; scratchCanvas.height = rect.height || 144;
+            sCtx.globalCompositeOperation = 'source-over';
+            const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+            grad.addColorStop(0, '#c8a97e'); grad.addColorStop(0.5, '#f0dfc0'); grad.addColorStop(1, '#b8945f');
+            sCtx.fillStyle = grad; sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+            sCtx.fillStyle = '#3b0918'; sCtx.font = 'bold 16px Cinzel, serif'; sCtx.textAlign = 'center';
+            sCtx.fillText('RASCA AQUÍ', scratchCanvas.width / 2, scratchCanvas.height / 2 + 6);
+        }
+        function scratchAt(clientX, clientY) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath(); sCtx.arc(clientX - rect.left, clientY - rect.top, 22, 0, Math.PI * 2); sCtx.fill();
+        }
+        scratchCanvas.addEventListener('mousedown', () => scratching = true);
+        window.addEventListener('mouseup', () => scratching = false);
+        scratchCanvas.addEventListener('mousemove', (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+        scratchCanvas.addEventListener('touchstart', (e) => { scratching = true; scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        scratchCanvas.addEventListener('touchmove', (e) => { if (scratching) scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        scratchCanvas.addEventListener('touchend', () => scratching = false);
+        document.getElementById('reset-scratch-btn').addEventListener('click', initScratchCard);
+
+        const catchArena = document.getElementById('catch-arena');
+        const catchScoreEl = document.getElementById('catch-score');
+        const catchTimeEl = document.getElementById('catch-time');
+        const catchOverlay = document.getElementById('catch-overlay');
+        let catchScore = 0, catchTime = 15, catchTimer = null, catchSpawner = null;
+        function spawnHeart() {
+            const heart = document.createElement('button');
+            const isGold = Math.random() > 0.72;
+            heart.textContent = isGold ? '💛' : '❤️';
+            heart.className = 'absolute text-3xl cursor-pointer transition-transform hover:scale-125 focus:outline-none';
+            heart.style.left = `${Math.floor(Math.random() * Math.max(10, catchArena.clientWidth - 44))}px`;
+            heart.style.top = `${Math.floor(Math.random() * Math.max(10, catchArena.clientHeight - 44))}px`;
+            heart.onclick = () => { catchScore += isGold ? 3 : 1; catchScoreEl.textContent = catchScore; heart.remove(); };
+            catchArena.appendChild(heart);
+            setTimeout(() => heart.remove(), 1100);
+        }
+        document.getElementById('start-catch-btn').addEventListener('click', () => {
+            clearInterval(catchTimer); clearInterval(catchSpawner);
+            catchArena.querySelectorAll('button').forEach(b => b.remove());
+            catchScore = 0; catchTime = 15; catchScoreEl.textContent = 0; catchTimeEl.textContent = 15;
+            catchOverlay.classList.add('hidden'); spawnHeart();
+            catchSpawner = setInterval(spawnHeart, 650);
+            catchTimer = setInterval(() => {
+                catchTime--; catchTimeEl.textContent = catchTime;
+                if (catchTime <= 0) {
+                    clearInterval(catchTimer); clearInterval(catchSpawner);
+                    catchArena.querySelectorAll('button').forEach(b => b.remove());
+                    catchOverlay.textContent = `¡Tiempo! Atrapaste ${catchScore} puntos de amor ❤️`;
+                    catchOverlay.classList.remove('hidden');
+                    if (catchScore >= 10) launchConfetti();
+                }
+            }, 1000);
+        });
+
+        const playlist = [
+            { title: '1. Mermaid Melody — Ending (Spanish)', artist: 'Pichi Pichi Pitch', url: 'https://youtu.be/jd2cbUVUf7A?is=RV-je5HGsc6NvkAo', notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63] },
+            { title: '2. Opening 1 Taiyou No Rakuen (cover)', artist: 'Miree', url: 'https://youtu.be/zmamYM7Dvw4?is=iSheABwmV9ouI_et', notes: [293.66, 349.23, 440.00, 587.33, 440.00, 349.23] },
+            { title: '3. Arrivederci Bella', artist: 'SoRa', url: 'http://www.youtube.com/watch?v=LuPj5n7QsEc', notes: [220.00, 261.63, 329.63, 440.00, 329.63, 261.63] },
+            { title: '4. The Phantom of the Opera (cover femenino)', artist: 'RafScrap ft. @LaceySqueaks', url: 'https://youtu.be/N95KtaqS6KQ?is=nk9x438LEEgr6Ii0', notes: [246.94, 293.66, 392.00, 493.88, 392.00, 293.66] },
+            { title: '5. Así Es La Vida', artist: 'Enrique Iglesias, Maria Becerra', url: 'https://youtu.be/XUoXE3bmDJY?is=3sELRFgESfgb_7rG', notes: [261.63, 349.23, 440.00, 523.25, 440.00, 349.23] },
+            { title: "6. I Don't Do Drugs (ft. Ariana Grande)", artist: 'Doja Cat', url: 'https://youtu.be/1E99gtbXthY', notes: [329.63, 392.00, 493.88, 659.25, 493.88, 392.00] },
+            { title: '7. AURORA', artist: 'Mora, De La Rose', url: 'https://youtu.be/6QSDIevJdic?is=wTpv1sotpKeAriGg', notes: [220.00, 329.63, 392.00, 523.25, 392.00, 329.63] },
+            { title: '8. love potion x ill do it', artist: 'Te0svisions', url: '', notes: [277.18, 329.63, 415.30, 554.37, 415.30, 329.63] },
+            { title: '9. love potions x monster', artist: 'relapse, Yattaw', url: '', notes: [246.94, 311.13, 369.99, 493.88, 369.99, 311.13] },
+            { title: '10. Eternal Eternity (ED 3)', artist: 'Camila Pino Robledo & Sergio Pilchik', url: 'https://youtu.be/5P14adfRSd8?is=CnoaI7PqB_fJHeLK', notes: [261.63, 392.00, 440.00, 587.33, 440.00, 392.00] },
+            { title: '11. Addiction [Slowed]', artist: 'LONOWN & Asenssia', url: 'https://youtu.be/l7hmPKBJnbw?is=IKu-JvoZdHBtBqr8', notes: [196.00, 246.94, 293.66, 392.00, 293.66, 246.94] },
+            { title: '12. Мало Тебя (Poco de ti)', artist: 'Serebro', url: 'https://youtu.be/LD53zhsI88w?is=LEuYxEba7OhjlWtY', notes: [293.66, 369.99, 440.00, 587.33, 440.00, 369.99] },
+            { title: '13. THE VULTURES', artist: 'PLVTINUM & Chris Grey', url: 'https://youtu.be/42YNuNlz0og?is=D4mgndh9sa-BV3Ii', notes: [220.00, 277.18, 329.63, 440.00, 329.63, 277.18] }
+        ];
+        let currentTrack = 0, isPlaying = false, audioCtx = null, melodyTimer = null, noteStep = 0;
+
+        function renderPlaylist() {
+            const track = playlist[currentTrack];
+            document.getElementById('track-title').textContent = track.title;
+            document.getElementById('track-artist').textContent = track.artist;
+            const list = document.getElementById('playlist-items');
+            list.innerHTML = '';
+            playlist.forEach((t, idx) => {
+                const row = document.createElement('div');
+                row.className = `w-full px-4 py-2.5 rounded-xl border flex justify-between items-center gap-3 transition ${idx === currentTrack ? 'bg-crimson/45 border-champagne text-ivory' : 'bg-velvet/60 border-champagne/20 text-ivory/80 hover:border-champagne/50'}`;
+                const btn = document.createElement('button');
+                btn.className = 'flex-1 text-left font-serif text-lg cursor-pointer truncate';
+                btn.textContent = `${t.title} — ${t.artist}`;
+                btn.onclick = () => { currentTrack = idx; noteStep = 0; if (!isPlaying) togglePlay(); else renderPlaylist(); };
+                row.appendChild(btn);
+                if (t.url) {
+                    const a = document.createElement('a');
+                    a.href = t.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                    a.className = 'font-sans text-[10px] uppercase tracking-wider underline text-rosepetal hover:text-ivory shrink-0';
+                    a.textContent = 'YouTube';
+                    row.appendChild(a);
+                }
+                list.appendChild(row);
+            });
+        }
+        function playSoftNote() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = playlist[currentTrack].notes[noteStep % playlist[currentTrack].notes.length];
+                noteStep++;
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.9);
+            } catch (_) {}
+        }
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const icon = document.getElementById('play-icon');
+            const vinyl = document.getElementById('vinyl-disc');
+            if (isPlaying) { icon.className = 'fa-solid fa-pause'; vinyl.classList.remove('vinyl-paused'); playSoftNote(); melodyTimer = setInterval(playSoftNote, 750); }
+            else { icon.className = 'fa-solid fa-play ml-0.5'; vinyl.classList.add('vinyl-paused'); clearInterval(melodyTimer); }
+            renderPlaylist();
+        }
+        document.getElementById('play-pause-btn').addEventListener('click', togglePlay);
+        document.getElementById('prev-track-btn').addEventListener('click', () => { currentTrack = (currentTrack - 1 + playlist.length) % playlist.length; noteStep = 0; renderPlaylist(); });
+        document.getElementById('next-track-btn').addEventListener('click', () => { currentTrack = (currentTrack + 1) % playlist.length; noteStep = 0; renderPlaylist(); });
+        renderPlaylist();
+    </script>
+</body>
+</html>
